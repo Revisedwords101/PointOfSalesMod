@@ -1,0 +1,18 @@
+{
+  "block.revsposmod.cash_register": "Cash Register",
+  "block.revsposmod.example_block": "Example Block",
+  "block.revsposmod.vending_machine": "Vending Machine",
+  "block.revsposmod.vending_machine": "Vending Machine",
+  "container.revsposmod.vending_machine": "Vending Machine",
+  "container.revsposmod.vending_machine.customer": "Vending Machine",
+  "container.revsposmod.vending_machine.owner": "Vending Machine (Owner)",
+  "item.revsposmod.example_item": "Example Item",
+  "itemGroup.revsposmod": "Point of Sales Mod",
+  "revsposmod.configuration.items": "Item List",
+  "revsposmod.configuration.logDirtBlock": "Log Dirt Block",
+  "revsposmod.configuration.magicNumber": "Magic Number",
+  "revsposmod.configuration.magicNumberIntroduction": "Magic Number Text",
+  "revsposmod.configuration.section.revsposmod.common.toml": "POS Mod Configs",
+  "revsposmod.configuration.section.revsposmod.common.toml.title": "POS Mod Configs",
+  "revsposmod.configuration.title": "POS Delight Configs"
+}

@@ -6,13 +6,13 @@
     "\\src\\main\\java",
     "\\src\\main\\java\\com",
     "\\src\\main\\java\\com\\reverentworlds",
-    "\\src\\main\\java\\com\\reverentworlds\\posdelight",
-    "\\src\\main\\java\\com\\reverentworlds\\posdelight\\block",
+    "\\src\\main\\java\\com\\reverentworlds\\revsposmod",
+    "\\src\\main\\java\\com\\reverentworlds\\revsposmod\\block",
     "\\src\\main\\resources",
     "\\src\\main\\resources\\assets",
-    "\\src\\main\\resources\\assets\\posdelight",
-    "\\src\\main\\resources\\assets\\posdelight\\blockstates"
+    "\\src\\main\\resources\\assets\\revsposmod",
+    "\\src\\main\\resources\\assets\\revsposmod\\blockstates"
   ],
-  "SelectedNode": "\\src\\main\\resources\\assets\\posdelight\\blockstates\\cash_register.json",
+  "SelectedNode": "\\src\\main\\resources\\assets\\revsposmod\\blockstates\\cash_register.json",
   "PreviewInSolutionExplorer": false
 }

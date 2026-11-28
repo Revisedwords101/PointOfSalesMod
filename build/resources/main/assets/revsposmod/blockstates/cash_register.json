@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "revsposmod:block/cash_register"
+    }
+  }
+}

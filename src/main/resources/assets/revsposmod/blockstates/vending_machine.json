@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "revsposmod:block/vending_machine"
+    }
+  }
+}
