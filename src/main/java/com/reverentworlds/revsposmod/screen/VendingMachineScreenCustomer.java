@@ -1,10 +1,14 @@
 package com.reverentworlds.revsposmod.screen;
 
+import com.reverentworlds.revsposmod.client.gui.KeypadSpriteSheet;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class VendingMachineScreenCustomer extends AbstractContainerScreen<VendingMachineScreenHandlerCustomer> {
     private static final ResourceLocation TEXTURE =
@@ -12,6 +16,8 @@ public class VendingMachineScreenCustomer extends AbstractContainerScreen<Vendin
 
     private static final int TEXTURE_WIDTH = 512;
     private static final int TEXTURE_HEIGHT = 256;
+
+    private final List<KeypadSpriteSheet> keypadButtons = new ArrayList<>();
 
     public VendingMachineScreenCustomer(VendingMachineScreenHandlerCustomer menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title);
@@ -95,5 +101,56 @@ public class VendingMachineScreenCustomer extends AbstractContainerScreen<Vendin
     public boolean mouseDragged(double mouseX, double mouseY, int button, double dragX, double dragY) {
         float scale = getGuiScaleFactor();
         return super.mouseDragged(toScaledX(mouseX), toScaledY(mouseY), button, dragX / scale, dragY / scale);
+    }
+
+    @Override
+    protected void init() {
+        super.init();
+        this.keypadButtons.clear();
+
+        // Replace these 5 values with your exact PNG pixel measurements
+        int startX = 418;    // X offset of Button 1 from GUI top-left
+        int startY = 112;     // Y offset of Button 1 from GUI top-left
+        int stepX = 22;      // Horizontal spacing between buttons
+        int stepY = 19;      // Vertical spacing between buttons
+        int btnWidth = 15;   // Button width in pixels
+        int btnHeight = 15;  // Button height in pixels
+
+        for (int row = 0; row < 4; row++) {
+            for (int col = 0; col < 3; col++) {
+                int id = (row * 3) + col + 1; // IDs 1 through 12
+                int guiX = startX + (col * stepX);
+                int guiY = startY + (row * stepY);
+
+                KeypadSpriteSheet btn = new KeypadSpriteSheet(
+                        id,
+                        this.leftPos + guiX,
+                        this.topPos + guiY,
+                        btnWidth,
+                        btnHeight,
+                        TEXTURE,
+                        guiX, // U coordinate on PNG
+                        guiY, // V coordinate on PNG
+                        512,  // Full PNG width
+                        256,  // Full PNG height
+                        this::onKeypadButtonPressed
+                );
+
+                this.keypadButtons.add(btn);
+                this.addRenderableWidget(btn);
+            }
+        }
+    }
+
+    private void onKeypadButtonPressed(int buttonId) {
+        // Highlight the clicked button (1-12) on the client
+        for (KeypadSpriteSheet btn : this.keypadButtons) {
+            btn.setSelected(btn.getButtonId() == buttonId);
+        }
+
+        // Send buttonId (1-12) to VendingMachineScreenHandlerCustomer#clickMenuButton
+        if (this.minecraft != null && this.minecraft.gameMode != null) {
+            this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, buttonId);
+        }
     }
 }

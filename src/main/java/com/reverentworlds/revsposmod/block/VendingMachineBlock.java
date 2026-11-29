@@ -40,7 +40,10 @@ public class VendingMachineBlock extends BaseEntityBlock {
     public static final EnumProperty<DoubleBlockHalf> HALF = BlockStateProperties.DOUBLE_BLOCK_HALF;
     public static final MapCodec<VendingMachineBlock> CODEC = simpleCodec(VendingMachineBlock::new);
 
-    private static final VoxelShape SHAPE = Block.box(0.0, 0.0, 0.0, 16.0, 16.0, 16.0);
+    // Slightly inset so Minecraft never treats it as a full light-blocking cube
+    private static final VoxelShape LOWER_SHAPE = Block.box(0.1, 0.0, 0.1, 15.9, 16.0, 15.9);
+    private static final VoxelShape UPPER_SHAPE = Block.box(0.1, 0.0, 0.1, 15.9, 18.0, 15.9);
+
 
     public VendingMachineBlock(Properties properties) {
         super(Properties.of()
@@ -64,7 +67,7 @@ public class VendingMachineBlock extends BaseEntityBlock {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return SHAPE;
+        return state.getValue(HALF) == DoubleBlockHalf.UPPER ? UPPER_SHAPE : LOWER_SHAPE;
     }
 
     @Nullable
