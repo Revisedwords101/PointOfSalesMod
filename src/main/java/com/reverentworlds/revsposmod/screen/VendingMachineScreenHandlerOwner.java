@@ -53,7 +53,7 @@ public class VendingMachineScreenHandlerOwner extends AbstractContainerMenu {
             }
         }
 
-        // Payment Slot & Drop Output Slot (index 13)
+        // Payment Slot (12) & Drop Output Slot (index 13)
         this.addSlot(new SlotItemHandler(itemHandler, 12, 418, 197));
         this.addSlot(new SlotItemHandler(itemHandler, 13, 334, 223));
 

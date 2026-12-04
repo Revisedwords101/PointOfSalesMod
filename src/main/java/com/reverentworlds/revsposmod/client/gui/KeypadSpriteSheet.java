@@ -94,6 +94,8 @@ public class KeypadSpriteSheet extends AbstractButton {
                 guiGraphics.fill(x1, y1, x2, y2, fadingGreen);
             } else {
                 this.isSelected = false;
+                this.isPressed = false;
+                guiGraphics.fill(x1, y1, x2, y2, 0x80000000); // Dark gray when disabled
             }
         } else if (this.isHoveredOrFocused()) {
             guiGraphics.fill(x1, y1, x2, y2, 0x40FFFFFF); // Light white glow on hover

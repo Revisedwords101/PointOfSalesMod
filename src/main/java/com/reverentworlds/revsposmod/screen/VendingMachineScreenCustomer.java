@@ -108,7 +108,8 @@ public class VendingMachineScreenCustomer extends AbstractContainerScreen<Vendin
         super.init();
         this.keypadButtons.clear();
 
-        // Replace these 5 values with your exact PNG pixel measurements
+        // Make keypad buttons
+        
         int startX = 418;    // X offset of Button 1 from GUI top-left
         int startY = 112;     // Y offset of Button 1 from GUI top-left
         int stepX = 22;      // Horizontal spacing between buttons
@@ -129,8 +130,8 @@ public class VendingMachineScreenCustomer extends AbstractContainerScreen<Vendin
                         btnWidth,
                         btnHeight,
                         TEXTURE,
-                        guiX, // U coordinate on PNG
-                        guiY, // V coordinate on PNG
+                        guiX, // x coordinate on PNG
+                        guiY, // y coordinate on PNG
                         512,  // Full PNG width
                         256,  // Full PNG height
                         this::onKeypadButtonPressed
@@ -140,6 +141,28 @@ public class VendingMachineScreenCustomer extends AbstractContainerScreen<Vendin
                 this.addRenderableWidget(btn);
             }
         }
+
+        // Make Dispense button: (415, 223) to (480, 243) | width 65, height 20
+        int dispenseX = 415;
+        int dispenseY = 223;
+        int dispenseWidth = 65;
+        int dispenseHeight = 20;
+
+        KeypadSpriteSheet dispenseBtn = new KeypadSpriteSheet(
+                13,
+                this.leftPos + dispenseX,
+                this.topPos + dispenseY,
+                dispenseWidth,
+                dispenseHeight,
+                TEXTURE,
+                dispenseX, // U coordinate on PNG
+                dispenseY, // V coordinate on PNG
+                TEXTURE_WIDTH,
+                TEXTURE_HEIGHT,
+                this::onKeypadButtonPressed
+        );
+        this.keypadButtons.add(dispenseBtn);
+        this.addRenderableWidget(dispenseBtn);
     }
 
     private void onKeypadButtonPressed(int buttonId) {
@@ -151,6 +174,12 @@ public class VendingMachineScreenCustomer extends AbstractContainerScreen<Vendin
         // Send buttonId (1-12) to VendingMachineScreenHandlerCustomer#clickMenuButton
         if (this.minecraft != null && this.minecraft.gameMode != null) {
             this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, buttonId);
+        }
+    }
+
+    private void onDispensePressed() {
+        if (this.minecraft != null && this.minecraft.gameMode != null) {
+            this.minecraft.gameMode.handleInventoryButtonClick(this.menu.containerId, 13);
         }
     }
 }
